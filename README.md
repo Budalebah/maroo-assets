@@ -15,7 +15,7 @@ pnpm install
 
 ## Usage
 
-Generate precompile definition JSON:
+Generate precompile definition JSON after installing the contracts package version for the target Maroo release:
 
 ```bash
 pnpm run generate
@@ -32,7 +32,7 @@ Use this URL as the precompiles asset path in Blockscout settings so the explore
 
 ## Precompile list
 
-This asset covers the precompiles below from Maroo v0.12.0. The five Maroo-specific entries use `@maroo-chain/contracts` 0.2.0.
+The table lists the precompile addresses for Maroo v0.13.0. Generating the matching asset requires `@maroo-chain/contracts` 0.3.0 for the five Maroo-specific entries.
 
 | Name | Address | ABI/source |
 |------|---------|------------|
@@ -42,20 +42,19 @@ This asset covers the precompiles below from Maroo v0.12.0. The five Maroo-speci
 | Distribution | `0x0000000000000000000000000000000000000801` | DELIGHT-LABS/evm |
 | Gov | `0x0000000000000000000000000000000000000805` | DELIGHT-LABS/evm |
 | Slashing | `0x0000000000000000000000000000000000000806` | DELIGHT-LABS/evm |
-| OKRW | `0x1000000000000000000000000000000000000001` | @maroo-chain/contracts |
-| PCL | `0x1000000000000000000000000000000000000005` | @maroo-chain/contracts |
-| EAS | `0x1000000000000000000000000000000000000009` | @maroo-chain/contracts |
-| AGENT | `0x100000000000000000000000000000000000000A` | @maroo-chain/contracts |
-| Privacy | `0x100000000000000000000000000000000000000b` | @maroo-chain/contracts |
+| OKRW | `0x0410000000000000000000000000000000001000` | @maroo-chain/contracts |
+| PCL | `0x0410000000000000000000000000000000002000` | @maroo-chain/contracts |
+| EAS | `0x0410000000000000000000000000000000003000` | @maroo-chain/contracts |
+| AGENT | `0x0410000000000000000000000000000000004000` | @maroo-chain/contracts |
+| Privacy | `0x0410000000000000000000000000000000005000` | @maroo-chain/contracts |
 
 ## Updating Cosmos EVM
 
 Use the `github.com/cosmos/evm` replacement tag from the target Maroo release's `go.mod`.
-For Maroo v0.12.0, run:
+For Maroo v0.13.0, run:
 
 ```bash
-pnpm sync:cosmos-evm v0.7.5-maroo.2
-pnpm generate
+pnpm sync:cosmos-evm v0.7.5-maroo.4
 ```
 
 The sync downloads each Solidity interface and the `abi.json` embedded by the chain
@@ -95,6 +94,7 @@ pnpm run generate
 ```
 
 Confirm the new precompile appears in `output/precompiles-maroo.json`, then add a row to the **Precompile list** table in this README (name, address, source).
+For Maroo-specific entries, verify that each generated `address` matches the Solidity precompile address constant and the chain configuration.
 
 ## Dependencies
 
